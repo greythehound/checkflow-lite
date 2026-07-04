@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkflow Lite</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✓ Checkflow Lite</div>
+    <div class="group">
+      <select id="list-select" title="Switch checklist"></select>
+      <input id="list-name" class="list-name" placeholder="List name" title="Rename this checklist">
+      <button id="new-list" class="btn" title="Create a new checklist">+ List</button>
+      <button id="delete-list" class="btn danger-ghost" title="Delete this checklist">Delete</button>
+    </div>
+    <div class="spacer"></div>
+    <span id="progress-text" class="progress-text"></span>
+    <div class="group">
+      <button id="export-json" class="btn">Export JSON</button>
+      <button id="import-json" class="btn">Import JSON</button>
+    </div>
+  </header>
+  <div class="progress-track"><div id="progress-bar"></div></div>
+
+  <main>
+    <section class="list-card">
+      <div id="rows"></div>
+      <div class="add-bar">
+        <input id="new-title" placeholder="Add a task and press Enter…">
+        <button id="add-task" class="btn primary">+ Task</button>
+        <button id="add-section" class="btn">+ Section</button>
+      </div>
+    </section>
+    <p class="hint">Saved automatically in this browser (localStorage). Use Export / Import JSON to back up or move your data.</p>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="modal-root" class="modal-overlay" hidden></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
